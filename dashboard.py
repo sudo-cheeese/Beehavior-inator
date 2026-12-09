@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# reads parsed/honeypot.db + parsed/ai_insights.json and builds site/archive.html
+# reads parsed/honeypot.db + parsed/ai_insights.json and builds site/report.html
 # run directly (python3 dashboard.py) or automatically at the end of report.py
 import argparse
 import html
@@ -15,17 +15,10 @@ from urllib.parse import parse_qs
 from report import AI_INSIGHTS_FILE, BASE_DIR, IGNORED_IPS
 
 DEFAULT_DB = BASE_DIR / "parsed/honeypot.db"
-DEFAULT_OUT = BASE_DIR / "site/archive.html"
+DEFAULT_OUT = BASE_DIR / "site/report.html"
 
 MAX_ROWS = 100_000
 FIELD_CAP = 300
-
-PROBE = re.compile(
-    r"(\.env|\.git|\.aws|wp-(login|admin|content|includes)|xmlrpc|phpmyadmin|/admin|cgi-bin|"
-    r"/etc/passwd|\.\./|%2e%2e|/shell|/cmd|eval\(|union(\s|\+|%20)+select|<script|/actuator|"
-    r"vendor/phpunit|\.php($|\?)|boaform|manager/html|/hnap1|/solr|/jenkins|\.sql|\.bak)",
-    re.I,
-)
 
 HASHLIKE = re.compile(r"^(\$2[aby]\$|\$argon|\$[156]\$|[0-9a-fA-F]{32,})")
 USER_KEYS = {"username", "user", "login", "user_name", "email", "uname"}
@@ -119,14 +112,8 @@ def cap(value):
     return s if len(s) <= FIELD_CAP else s[:FIELD_CAP] + "…"
 
 
-def top(counter, n, extra=None):
-    out = []
-    for key, count in counter.most_common(n):
-        row = {"label": cap(key), "raw": str(key), "count": count}
-        if extra is not None:
-            row["probes"] = extra.get(key, 0)
-        out.append(row)
-    return out
+def top(counter, n):
+    return [{"label": cap(key), "raw": str(key), "count": count} for key, count in counter.most_common(n)]
 
 
 def compute_range(all_events, now, range_key):
@@ -135,23 +122,15 @@ def compute_range(all_events, now, range_key):
     events = [e for e in all_events if cutoff is None or (e["dt"] and e["dt"] >= cutoff)]
 
     ips, paths, methods, uas, countries = Counter(), Counter(), Counter(), Counter(), Counter()
-    ip_probes, path_probes = Counter(), Counter()
     user_counts, pw_counts = Counter(), Counter()
     cred_attempts = 0
-    probe_total = 0
     dated = [e["dt"] for e in events if e["dt"]]
 
     for e in events:
-        if e["probe"]:
-            probe_total += 1
         if e["ip"]:
             ips[e["ip"]] += 1
-            if e["probe"]:
-                ip_probes[e["ip"]] += 1
         if e["path"]:
             paths[e["path"]] += 1
-            if e["probe"]:
-                path_probes[e["path"]] += 1
         if e["method"]:
             methods[e["method"]] += 1
         if e["ua"]:
@@ -171,11 +150,10 @@ def compute_range(all_events, now, range_key):
         "totals": {
             "events": len(events),
             "unique_ips": len(ips),
-            "probes": probe_total,
             "logins": cred_attempts,
         },
-        "top_ips": top(ips, 10, ip_probes),
-        "top_paths": top(paths, 10, path_probes),
+        "top_ips": top(ips, 10),
+        "top_paths": top(paths, 10),
         "countries": top(countries, 8),
         "methods": top(methods, 8),
         "user_agents": top(uas, 8),
@@ -192,7 +170,6 @@ def compute_range(all_events, now, range_key):
             "country": cap(e["country"]),
             "method": cap(e["method"]),
             "path": cap(e["path"]),
-            "probe": e["probe"],
         } for e in recent],
     }
 
@@ -244,7 +221,6 @@ def build_stats(db_path):
             "method": method,
             "path": path,
             "ua": r["user_agent"] or "",
-            "probe": bool(PROBE.search(path)),
             "cred_user": user,
             "cred_pw": pw,
         })
@@ -281,17 +257,16 @@ def bars_html(rows, empty, link_vt=False):
     biggest = rows[0]["count"] or 1
     out = ['<ul class="bars">']
     for r in rows:
-        probes = r.get("probes", 0)
         label = r["label"] or "(blank)"
-        count = f'{fmt(r["count"])}' + (f' ({fmt(probes)} probes)' if probes else "")
+        count = fmt(r["count"])
         if link_vt and r["raw"]:
             safe_ip = esc(r["raw"])
             name_html = f'<span class="name"><a href="https://www.virustotal.com/gui/ip-address/{safe_ip}" target="_blank" rel="noopener noreferrer">{safe_ip}</a></span>'
         else:
             name_html = f'<span class="name" title="{esc(label)}">{esc(label)}</span>'
         out.append(
-            f'<li class="{"probe" if probes else ""}">{name_html}'
-            f'<span class="{"error" if probes else ""}">{esc(count)}</span>'
+            f'<li>{name_html}'
+            f'<span>{esc(count)}</span>'
             f'<span class="track"><i class="w{step5(r["count"] / biggest)}"></i></span></li>')
     out.append("</ul>")
     return "".join(out)
@@ -305,7 +280,7 @@ def recent_html(rows):
         safe_ip = esc(r["ip"])
         ip_cell = f'<a href="https://www.virustotal.com/gui/ip-address/{safe_ip}" target="_blank" rel="noopener noreferrer">{safe_ip}</a>' if r["ip"] else "(unknown)"
         out.append(
-            f'<tr class="{"probe" if r["probe"] else ""}"><td>{esc(when(r["time"]))}</td>'
+            f'<tr><td>{esc(when(r["time"]))}</td>'
             f'<td class="mono">{ip_cell}</td><td>{esc(r["country"] or "—")}</td>'
             f'<td>{esc(r["method"])}</td><td class="mono path">{esc(r["path"])}</td></tr>')
     return "".join(out)
@@ -317,8 +292,7 @@ def summary_card_html(rk, totals):
     return (
         f'<div class="home-container wide sum-card sum-{rk}"><h3>{esc(title)}</h3>'
         f'<div class="num">{fmt(totals["events"])} <small class="subtitle">requests</small></div>'
-        f'<div class="stats-row"><span>Visitors: <strong>{fmt(totals["unique_ips"])}</strong></span>'
-        f'<span>Probes: <strong class="error">{fmt(totals["probes"])}</strong></span>{extra}</div></div>'
+        f'<div class="stats-row"><span>Visitors: <strong>{fmt(totals["unique_ips"])}</strong></span>{extra}</div></div>'
     )
 
 
@@ -440,7 +414,7 @@ def build(db_path=DEFAULT_DB, out_path=DEFAULT_OUT):
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(description="Build site/archive.html from honeypot.db")
+    p = argparse.ArgumentParser(description="Build site/report.html from honeypot.db")
     p.add_argument("--db", default=os.environ.get("BEE_DB", str(DEFAULT_DB)), help="path to SQLite DB")
     p.add_argument("--out", default=os.environ.get("BEE_OUT", str(DEFAULT_OUT)), help="output HTML path")
     args = p.parse_args()

@@ -6,7 +6,7 @@ body {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: #0f172a; /* dark navy */
+  background: #0f172a;
   color: #e2e8f0;
 }
 
@@ -129,7 +129,7 @@ a {
   margin-top: 12px;
 }
 
-/* --- Honeypot Archive Dashboard --- */
+/* --- Honeypot Dashboard --- */
 
 .tab-radio {
   position: absolute;
