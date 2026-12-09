@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-04 16:35:23 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker, likely using an automated script or bot, is probing for backup files and SQL dumps from July. They are methodical in their approach, targeting specific months with both .zip and .tar.gz formats, as well as SQL files. This suggests a focus on recovering data or testing potential vulnerabilities.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:25:09Z to 2026-11-13T02:25:34Z</p><p class="ip-desc">Probing for backup and database dump files from July.</p><ul class="indicators"><li>GET /jul.zip at 02:25:09</li><li>GET /august.zip at 02:25:11</li><li>GET /august.sql at 02:25:20</li><li>GET /jul.sql at 02:25:20</li><li>GET /jul.tar.gz at 02:25:29</li><li>GET /backup-jul.zip at 02:25:34</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>This behavior suggests the attacker is likely using a script that scans for common backup and database file extensions. They are not targeting specific paths or configurations, but rather performing a broad scan of potential data repositories.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">&lt;div id=&#x27;honeypot_bait&#x27;&gt;&lt;p&gt;Welcome to our fake backup files! Here you can find some interesting historical data:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&#x27;/jul.zip&#x27;&gt;July Backup (zip)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/august.zip&#x27;&gt;August Backup (zip)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/august.sql&#x27;&gt;August Database Dump&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/jul.sql&#x27;&gt;July Database Dump&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/jul.tar.gz&#x27;&gt;July Backup (tar.gz)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/backup-jul.zip&#x27;&gt;Backup of July (zip)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Feel free to explore and download any file you like. We hope you find what you&#x27;re looking for!&lt;/p&gt;&lt;p&gt;P.S.: If you think you&#x27;ve found a valuable piece of information, we&#x27;d love to hear from you! Just email us at honeypot@sudo-cheese.org.&lt;/p&gt;&lt;/div&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

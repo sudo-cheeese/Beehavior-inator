@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-05 03:35:45 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely probing for backup files, possibly to find sensitive data or perform a data exfiltration attempt. The repeated requests for zipped and SQL backup files indicate an automated scanner or bot that is searching for historical data dumps.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:28:31Z - 2026-11-13T02:28:33Z</p><p class="ip-desc">The attacker attempted to download multiple backup files from the server, including zipped archives and SQL dump files.</p><ul class="indicators"><li>GET /march-2026.zip at 09:28:31</li><li>GET /backup-march-2026.zip at 09:28:31</li><li>GET /march-2026.sql at 09:28:31</li><li>GET /apr-2026.zip at 09:28:32</li><li>GET /april-2026.zip at 09:28:32</li><li>GET /backup-april-2026.zip at 09:28:33</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker might be using a tool like Nmap or an automated backup scanner. Consider adding more convincing fake backups and database dumps to the honeypot, such as &#x27;backup-jan-2026.zip&#x27; and &#x27;database-sep-2025.sql&#x27;. This will make it harder for the attacker to distinguish between real and fake files.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">&lt;div id=&#x27;fake-backup&#x27;&gt;&lt;h3&gt;Backup Files&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&#x27;/backup-jan-2026.zip&#x27;&gt;January 2026 Backup (Fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/database-sep-2025.sql&#x27;&gt;September 2025 Database Dump (Fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/config-backup-2026.tar.gz&#x27;&gt;Config Backup for March 2026 (Fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/admin-backup-2026.zip&#x27;&gt;Admin Panel Backup (Fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/cron-jan-2026.txt&#x27;&gt;January 2026 Cron Jobs (Fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/etc-passwd-2026.txt&#x27;&gt;/etc/passwd for March 2026 (Fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/ssh-key-2026.pub&#x27;&gt;SSH Public Key for March 2026 (Fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/env-backup-2026.env&#x27;&gt;.env Backup for March 2026 (Fake)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

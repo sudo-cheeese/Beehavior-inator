@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-04 18:35:56 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely probing for backup files and database dumps, possibly targeting a September-related dataset. They are using generic methods without specific user agents or referers, suggesting an automated script or bot. The repeated attempts at &#x27;db-sep.sql&#x27; indicate they may be interested in SQL backups from that month.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T10:26:06Z - 2026-11-13T10:26:18Z</p><p class="ip-desc">Scanning for backup and database files related to September.</p><ul class="indicators"><li>GET /sep.tar.gz at 10:26:06</li><li>GET /backup-sep.zip at 10:26:07</li><li>GET /db-sep.sql at 10:26:07</li><li>GET /september.zip at 10:26:08</li><li>GET /db-sep.sql at 10:26:08</li><li>GET /backup-september.zip at 10:26:18</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker is likely using a script that scans for common backup and database file names. To further entice them, we can add more convincing bait such as fake backups from other months or even fake SQL dump files.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">createacc.html&quot;&quot;&gt;&lt;title&gt;Fake Backup Archive&lt;/title&gt;\n&lt;p&gt;Welcome to the September Backup Archive!&lt;/p&gt;\n&lt;pre style=&quot;background-color: #2b303b; color: #f8f8f2; padding: 15px;&quot;&gt;\n---+ fake-backup-september-2026.tar.gz\n| Contents:\n| - backup-september.sql\n| - cron-jobs-september.txt\n| - config-september.php\n&lt;/pre&gt;\n&lt;p&gt;Download the full archive for more details.&lt;/p&gt;\n&lt;a href=&quot;/fake-backup-september-2026.tar.gz&quot; download=&quot;fake-backup-september-2026.tar.gz&quot;&gt;Download Now&lt;/a&gt;\n&lt;br&gt;&lt;br&gt;\n&lt;h3&gt;Fake September Database Dump&lt;/h3&gt;\n&lt;pre style=&quot;background-color: #2b303b; color: #f8f8f2; padding: 15px;&quot;&gt;\n---+ fake-september-dump.sql\n| Structure:\n| - users\n| - posts\n| - comments\n| - settings\n&lt;/pre&gt;\n&lt;a href=&quot;/fake-september-dump.sql&quot; download=&quot;fake-september-dump.sql&quot;&gt;Download Now&lt;/a&gt;\n&lt;br&gt;&lt;br&gt;\n&lt;h3&gt;Fake Cron Jobs for September&lt;/h3&gt;\n&lt;pre style=&quot;background-color: #2b303b; color: #f8f8f2; padding: 15px;&quot;&gt;\n---+ fake-cron-september.txt\n| * * * * * /path/to/script.sh &gt;&gt; /var/log/cron.log\n&lt;/pre&gt;\n&lt;a href=&quot;/fake-cron-september.txt&quot; download=&quot;fake-cron-september.txt&quot;&gt;Download Now&lt;/a&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

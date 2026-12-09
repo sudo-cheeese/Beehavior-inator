@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-04 23:05:24 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely probing for potential database dumps and backup files, possibly targeting December-related data. They are using a broad approach with multiple file types, indicating they might be part of an automated scan or initial reconnaissance phase.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:27:17Z - 2026-11-13T02:27:23Z</p><p class="ip-desc">The attacker is probing for backup and database dump files related to December.</p><ul class="indicators"><li>GET /november.zip at 09:27:17</li><li>GET /dec.sql at 09:27:17</li><li>GET /dec.tar.gz at 09:27:22</li><li>GET /backup-dec.zip at 09:27:23</li><li>GET /db-dec.sql at 09:27:23</li><li>GET /december.zip at 09:27:23</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker is likely using an automated scanner or script to probe for sensitive files. They might be part of a larger scan targeting multiple domains. To further entice them, we can add more convincing fake backup and database dump files.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">&lt;div style=&#x27;font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9;&#x27;&gt;&lt;p&gt;Here are some additional &#x27;backup&#x27; files that might interest you:&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#x27;/backup-nov.zip&#x27;&gt;November Backup (Fake)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#x27;/db-nov.sql&#x27;&gt;November Database Dump (Fake)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#x27;/nov-2026.tar.gz&#x27;&gt;November 2026 Backup Archive (Fake)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#x27;/backup-jan.zip&#x27;&gt;January Backup (Fake)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#x27;/db-jan.sql&#x27;&gt;January Database Dump (Fake)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#x27;/jan-2027.tar.gz&#x27;&gt;January 2027 Backup Archive (Fake)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Remember, these are just decoys to help us better understand your probing techniques. Enjoy the hunt!&lt;/p&gt;
+&lt;/div&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

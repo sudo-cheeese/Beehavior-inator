@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-05 03:06:03 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely performing a backup scan, looking for previous backups and database dumps from February 2026. They are using generic filenames with dates to identify potential targets. This suggests they might be part of an automated script or botnet that periodically checks for such files.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:28Z (PST 2026-11-12 15:28)</p><p class="ip-desc">Backup and database dump scanning</p><ul class="indicators"><li>GET /january-2026.sql</li><li>GET /feb-2026.zip</li><li>GET /february-2026.zip</li><li>GET /backup-february-2026.zip</li><li>GET /february-2026.sql</li><li>GET /mar-2026.zip</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker&#x27;s behavior indicates they are using a script that checks for common backup and database dump filenames. They might be part of a larger botnet or automated scanning tool, as the requests are generic but frequent.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">        &lt;div id=&#x27;fake-backup&#x27;&gt;&lt;h2&gt;Fake Backup Archive&lt;/h2&gt;&lt;p&gt;Welcome to our fake backup archive! Please note that this is not an actual backup. This page is designed to mislead potential attackers.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;January-2026.sql&lt;/li&gt;&lt;li&gt;February-2026.zip&lt;/li&gt;&lt;li&gt;Backup-February-2026.zip&lt;/li&gt;&lt;li&gt;March-2026.zip&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;If you are looking for actual backups, please contact our IT department. We do not recommend downloading or using any of the files on this page.&lt;/p&gt;&lt;/div&gt;
+        &lt;pre style=&#x27;background-color:#f7f7f7; padding:15px; border:1px solid #ddd;&#x27;&gt;&lt;code&gt;&amp;lt;!&amp;ndash; This is a fake .sql file &amp;ndash;&amp;gt;
+-- Database dump of February 2026
+-- DO NOT USE THIS FILE!
+CREATE TABLE users (
+id INT PRIMARY KEY,
+username VARCHAR(50),
+pwd_hash VARCHAR(100)
+);
+INSERT INTO users (id, username, pwd_hash) VALUES (1, &#x27;admin&#x27;, &#x27;hashedpassword&#x27;);
+&lt;/code&gt;&lt;/pre&gt;
+        &lt;div id=&#x27;fake-ssh&#x27;&gt;&lt;h2&gt;Fake SSH Banner&lt;/h2&gt;&lt;p&gt;Welcome to our fake SSH server. This banner is designed to mislead potential attackers and does not provide any real access.&lt;/p&gt;&lt;pre style=&#x27;background-color:#f7f7f7; padding:15px; border:1px solid #ddd;&#x27;&gt;SSH-2.0-FakeSSH_1_0
+&lt;/pre&gt;&lt;/div&gt;
+        &lt;div id=&#x27;fake-cron&#x27;&gt;&lt;h2&gt;Fake Cron Jobs Listing&lt;/h2&gt;&lt;p&gt;Welcome to our fake cron jobs listing. This page is designed to mislead potential attackers and does not contain any real information.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;*/5 * * * * /usr/bin/fakecommand &amp;gt;/dev/null 2&amp;gt;&amp;amp;1&lt;/li&gt;&lt;li&gt;@reboot /usr/bin/fakecommand &amp;gt;/dev/null 2&amp;gt;&amp;amp;1&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

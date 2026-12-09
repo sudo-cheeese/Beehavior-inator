@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-04 17:35:41 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely probing for backup files and database dumps, possibly looking for sensitive information or credentials. They are using a methodical approach to check common backup file extensions like .tar.gz and .zip, as well as SQL dump files. This suggests the attacker may be part of a larger group with specific targets in mind.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:25:45Z to 2026-11-13T02:26:05Z</p><p class="ip-desc">Probing for backup and database files</p><ul class="indicators"><li>GET /sep.sql at 09:25:45 PST</li><li>GET /aug.sql at 09:25:50 PST</li><li>GET /sep.tar.gz at 09:25:53 PST</li><li>GET /backup-sep.zip at 09:26:00 PST</li><li>GET /aug.tar.gz at 09:26:00 PST</li><li>GET /backup-aug.zip at 09:26:05 PST</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker is likely using a script or tool to systematically check for common backup and database file extensions. They may be part of a larger group with specific targets in mind, as they are not probing the entire site but focusing on these particular files.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">createacc.html\nstandin.html\n90.html\none-hit-wonders.html\nreport.html\narchive.html\nstyle.css\n\n&lt;!-- Fake database dump file --&gt;\n&lt;a href=&quot;backup-sep.sql&quot;&gt;Backup of September Database&lt;/a&gt;\n&lt;p&gt;Download a backup of the database from September for your own records.&lt;/p&gt;\n\n&lt;!-- Fake SQL file with sensitive data --&gt;\n&lt;a href=&quot;fake-sep.sql&quot;&gt;Fake September Database Dump (for testing)&lt;/a&gt;\n&lt;p&gt;This is a fake SQL dump file containing test data. Use it to practice your SQL skills!&lt;/p&gt;\n\n&lt;!-- Fake backup tar.gz files --&gt;\n&lt;a href=&quot;fake-sep.tar.gz&quot;&gt;Fake September Backup Archive&lt;/a&gt;\n&lt;p&gt;Download this fake archive for training purposes.&lt;/p&gt;\n\n&lt;!-- Fake SSH banner --&gt;\n&lt;pre&gt;&lt;code&gt;&amp;lt;?php echo &quot;SSH Banner: sudo-cheese.org&quot;; ?&amp;gt;&lt;/code&gt;&lt;/pre&gt;\n&lt;p&gt;This is a fake SSH banner. Use it to test your SSH connections without risking real systems.&lt;/p&gt;\n\n&lt;!-- Fake cron jobs file --&gt;\n&lt;pre&gt;&lt;code&gt;# Fake cron jobs for testing
+*/5 * * * * /usr/bin/php /var/www/html/sudo-cheese.org/cron.php &amp;gt; /dev/null 2&amp;gt;&amp;1&lt;/code&gt;&lt;/pre&gt;\n&lt;p&gt;This is a fake cron jobs file. Use it to test your cron job setups.&lt;/p&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

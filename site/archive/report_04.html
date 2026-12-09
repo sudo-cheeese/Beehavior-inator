@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-05 02:35:08 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely probing for backup files and database dumps, possibly to extract sensitive data or credentials. They are using a broad approach with multiple date-related filenames in an attempt to find valuable information.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:28Z (PST 19:28 on the previous day)</p><p class="ip-desc">Probing for backup and database files across different time periods.</p><ul class="indicators"><li>GET /backup-202610.zip</li><li>GET /2026-10.sql</li><li>GET /jan-2026.zip</li><li>GET /db-2026-10.sql</li><li>GET /january-2026.zip</li><li>GET /backup-january-2026.zip</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker is using a broad, opportunistic approach to find any backup or database files. They are likely automated and scanning multiple sites for common file names. This suggests they might be part of a larger botnet or script that targets multiple domains.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">    &lt;div id=&quot;195-178-110-137&quot; style=&quot;display:none;&quot;&gt;
+        &lt;p&gt;Oops! It seems you&#x27;re looking for something that isn&#x27;t here. Let&#x27;s pretend we found a backup file from last year, just to keep things interesting:&lt;/p&gt;
+        &lt;pre&gt;&lt;code&gt;&amp;lt;?php
+$backup = &#x27;2025-12-31.zip&#x27;;
+header(&#x27;Content-Type: application/zip&#x27;);
+readfile($backup);
+?&amp;gt;&lt;/code&gt;&lt;/pre&gt;
+    &lt;/div&gt;
+    &lt;script&gt;
+        document.getElementById(&#x27;195-178-110-137&#x27;).style.display = &#x27;block&#x27;;
+    &lt;/script&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

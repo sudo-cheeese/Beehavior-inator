@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-04 20:05:35 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely probing for potential backup files and database dumps, possibly targeting a specific month (October). They are using generic file names with the same pattern but different extensions, which suggests they might be running an automated script or tool. The country of origin is Netherlands, indicating the probe could be from a botnet or a scanner with a focus on European targets.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:26Z (PST 2026-11-12T15:26)</p><p class="ip-desc">Probing for backup files and database dumps related to October.</p><ul class="indicators"><li>GET /oct.tar.gz</li><li>GET /nov.sql</li><li>GET /backup-oct.zip</li><li>GET /db-oct.sql</li><li>GET /october.zip</li><li>GET /october.sql</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>Given the attacker&#x27;s interest in October-related files, we should include more detailed and convincing fake backup and database dump files. For example, adding a &#x27;backup-november.zip&#x27; to see if they will continue their probing or move on.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">    &lt;div id=&#x27;honeypot-bait&#x27;&gt;&lt;h2&gt;October Backup Files&lt;/h2&gt;&lt;p&gt;Here are some of the October backup files we have:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&#x27;/backup-oct-1.zip&#x27;&gt;October 1st Backup (fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/backup-oct-5.zip&#x27;&gt;October 5th Backup (fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/backup-oct-10.zip&#x27;&gt;October 10th Backup (fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/backup-oct-20.zip&#x27;&gt;October 20th Backup (fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/backup-oct-31.zip&#x27;&gt;October 31st Backup (fake)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Database Dumps&lt;/h2&gt;&lt;p&gt;Here are some of the October database dumps we have:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&#x27;/october-db-1.sql&#x27;&gt;October 1st Database Dump (fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/october-db-5.sql&#x27;&gt;October 5th Database Dump (fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/october-db-10.sql&#x27;&gt;October 10th Database Dump (fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/october-db-20.sql&#x27;&gt;October 20th Database Dump (fake)&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#x27;/october-db-31.sql&#x27;&gt;October 31st Database Dump (fake)&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

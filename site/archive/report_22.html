@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-04 15:35:21 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely probing for backup files and SQL dumps, possibly to find sensitive data or perform a rollback attack. They are using a generic user-agent and might be part of an automated script or botnet. The target appears to be in the Netherlands.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:24:30Z</p><p class="ip-desc">The IP is attempting to download various backup files and SQL dumps, suggesting an interest in recovering data or performing a rollback attack.</p><ul class="indicators"><li>GET /july.sql at 09:24:30</li><li>GET /jun.sql at 09:24:30</li><li>GET /jun.tar.gz at 09:24:30</li><li>GET /backup-july.zip at 09:24:30</li><li>GET /backup-jun.zip at 09:24:30</li><li>GET /aug.zip at 09:24:37</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker is likely using a simple script to probe for backup files and SQL dumps. They might be part of a larger botnet or automated scanning tool. To counteract this, we should add more convincing fake backups and SQL dump files that contain plausible but nonsensical data.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">createacc.html\n&lt;div style=&quot;display:none&quot;&gt;&lt;a href=&quot;july.sql&quot;&gt;july.sql&lt;/a&gt;&lt;/div&gt;\n&lt;div style=&quot;display:none&quot;&gt;&lt;a href=&quot;jun.sql&quot;&gt;jun.sql&lt;/a&gt;&lt;/div&gt;\n&lt;div style=&quot;display:none&quot;&gt;&lt;a href=&quot;jun.tar.gz&quot;&gt;jun.tar.gz&lt;/a&gt;&lt;/div&gt;\n&lt;div style=&quot;display:none&quot;&gt;&lt;a href=&quot;backup-july.zip&quot;&gt;backup-july.zip&lt;/a&gt;&lt;/div&gt;\n&lt;div style=&quot;display:none&quot;&gt;&lt;a href=&quot;backup-jun.zip&quot;&gt;backup-jun.zip&lt;/a&gt;&lt;/div&gt;\n&lt;div style=&quot;display:none&quot;&gt;&lt;a href=&quot;aug.zip&quot;&gt;aug.zip&lt;/a&gt;&lt;/div&gt;\n&lt;div style=&quot;display:none&quot;&gt;&lt;a href=&quot;sept.sql&quot;&gt;sept.sql&lt;/a&gt;&lt;/div&gt;\n&lt;div style=&quot;display:none&quot;&gt;&lt;a href=&quot;oct.tar.gz&quot;&gt;oct.tar.gz&lt;/a&gt;&lt;/div&gt;\n&lt;div style=&quot;display:none&quot;&gt;&lt;a href=&quot;nov.zip&quot;&gt;nov.zip&lt;/a&gt;&lt;/div&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

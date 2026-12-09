@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-05 00:05:30 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely probing for backup files and database dumps, indicating they are interested in obtaining sensitive data or performing a breach. The GET requests targeting specific dates suggest the use of an automated script that checks for common backup filenames. This behavior is characteristic of a bot or scanner rather than a human attacker.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:27:36Z - 2026-11-13T02:27:46Z</p><p class="ip-desc">The IP has been probing for backups and database dumps, possibly looking for sensitive information.</p><ul class="indicators"><li>GET /backup-november.zip at 09:27:36 PST</li><li>GET /db-2026-11.sql at 09:27:41 PST</li><li>GET /202611.sql at 09:27:44 PST</li><li>GET /2026-10.zip at 09:27:44 PST</li><li>GET /backup-2026-10.zip at 09:27:45 PST</li><li>GET /dec.zip at 09:27:46 PST</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker is using an automated script, possibly Nuclei or a similar tool. They are likely targeting backup files and database dumps to gain unauthorized access to sensitive data.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">&lt;p&gt;Oops! It seems you&#x27;ve stumbled upon a secret area of our server. Here&#x27;s some fake content for you:&lt;/p&gt;
+
+&lt;h2&gt;Fake Database Dump&lt;/h2&gt;
+
+&lt;pre&gt;&lt;code&gt;
+# This is just a dummy database dump
+# User: admin
+# Pass: password123
+
+CREATE TABLE users (
+id INT AUTO_INCREMENT PRIMARY KEY,
+username VARCHAR(50) NOT NULL,
+pwd_hash VARCHAR(64) NOT NULL
+);
+INSERT INTO users (username, pwd_hash) VALUES (&#x27;admin&#x27;, &#x27;5f4dcc3b5aa765d61d8327deb882cf99&#x27;);
+&lt;/code&gt;&lt;/pre&gt;
+
+&lt;h2&gt;Fake Backup File&lt;/h2&gt;
+
+&lt;a href=&quot;/backup-november.zip&quot;&gt;Download Fake Backup (November 2026)&lt;/a&gt;
+
+&lt;p&gt;Remember, this is all just for fun! Don&#x27;t try to access anything real here.&lt;/p&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

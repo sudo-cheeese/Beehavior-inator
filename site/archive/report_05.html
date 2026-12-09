@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-05 02:05:27 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely attempting to locate and download database backups from the server, possibly for further exploitation or data exfiltration. They are using a brute-force approach by trying multiple file names with slight variations in date formats.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13 09:28:08 PST - 2026-11-13 09:28:09 PST</p><p class="ip-desc">The attacker is probing for database backups and zip files containing potential data dumps.</p><ul class="indicators"><li>GET /db-2026-10.sql</li><li>GET /2026-11.sql</li><li>GET /db-2026-11.sql</li><li>GET /202611.sql</li><li>GET /2026-10.zip</li><li>GET /backup-2026-10.zip</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker is likely using a simple script or tool that generates file names based on date formats. This suggests they are either automated or semi-automated in nature, possibly part of a larger botnet.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">        &lt;div id=&#x27;fake-backup&#x27;&gt;&lt;h2&gt;Fake Backup Archive&lt;/h2&gt;&lt;p&gt;This is not the real backup archive. However, if you insist on downloading it, here it is:&lt;/p&gt;&lt;a href=&#x27;/archive/fake_backup_2026-10.zip&#x27; download&gt;&lt;button&gt;Download Fake Backup (2026-10.zip)&lt;/button&gt;&lt;/a&gt;&lt;br /&gt;&lt;br /&gt;&lt;p&gt;Note: This file contains no actual data and will not compromise your system. Enjoy!&lt;/p&gt;&lt;/div&gt;
+        &lt;div id=&#x27;fake-db&#x27;&gt;&lt;h2&gt;Fake Database Dump&lt;/h2&gt;&lt;pre&gt;&lt;code&gt;CREATE TABLE IF NOT EXISTS `users` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`
+);&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Click &lt;a href=&#x27;/archive/fake_db_2026-10.sql&#x27;&gt;here&lt;/a&gt; to view the fake database dump (fake_db_2026-10.sql).&lt;/p&gt;&lt;/div&gt;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

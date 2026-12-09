@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-04 15:05:46 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely performing a directory traversal and backup scanning attempt, possibly looking for database dumps or previous backups. They are using a script or tool that systematically checks common backup filenames and paths. The behavior suggests they may be after sensitive data from past months.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T14:24:29 PST - 2026-11-13T14:24:30 PST</p><p class="ip-desc">Scanning for backups and database dumps across different time periods.</p><ul class="indicators"><li>GET /db-jul.sql at 14:24:29</li><li>GET /may.tar.gz at 14:24:29</li><li>GET /backup-may.zip at 14:24:29</li><li>GET /db-may.sql at 14:24:29</li><li>GET /july.zip at 14:24:30</li><li>GET /jun.zip at 14:24:30</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker is likely using a tool like Nuclei or a custom script to scan for common backup and database filenames. They are not targeting specific paths but rather performing a broad search across multiple time periods (may, june, july). This suggests they may be part of a larger data exfiltration operation.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">          &lt;div id=&quot;195-178-110-137&quot; class=&quot;activity&quot;&gt;
+            &lt;h2&gt;Backup and Database Dump Scanning&lt;/h2&gt;
+            &lt;p&gt;&lt;strong&gt;Country:&lt;/strong&gt; Netherlands (NL)&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Time of Activity:&lt;/strong&gt; 2026-11-13T14:24:29 - 2026-11-13T14:24:30 PST&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Indicators:&lt;/strong&gt;&lt;/p&gt;
+            &lt;ul&gt;
+              &lt;li&gt;GET /db-jul.sql at 14:24:29&lt;/li&gt;
+              &lt;li&gt;GET /may.tar.gz at 14:24:29&lt;/li&gt;
+              &lt;li&gt;GET /backup-may.zip at 14:24:29&lt;/li&gt;
+              &lt;li&gt;GET /db-may.sql at 14:24:29&lt;/li&gt;
+              &lt;li&gt;GET /july.zip at 14:24:30&lt;/li&gt;
+              &lt;li&gt;GET /jun.zip at 14:24:30&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;p&gt;&lt;strong&gt;Potential Intent:&lt;/strong&gt; The attacker is likely looking for sensitive data from past months. They may be part of a larger data exfiltration operation.&lt;/p&gt;
+          &lt;/div&gt;
+</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

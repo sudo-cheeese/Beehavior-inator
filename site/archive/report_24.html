@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Honeypot Threat Dashboard</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <div class="archive-page">
+    <div class="top-left">
+      <a class="back-button" href="/">← Home</a>
+    </div>
+
+    <div class="dashboard-content">
+
+      <h1>Honeypot Threat Dashboard</h1>
+      <p class="subtitle">Generated: 2026-12-04 14:35:52 UTC</p>
+
+      <div class="dashboard-grid">
+
+        <div class="home-container wide" style="grid-column: 1;">
+          <h2>Summary</h2>
+          <p>The attacker is likely performing a backup scan, looking for potential database dumps and archive files from previous months. They might be searching for sensitive information or trying to exploit vulnerabilities by leveraging outdated backups. The use of specific filenames like &#x27;jul.sql&#x27;, &#x27;backup-april.zip&#x27;, and &#x27;may.sql&#x27; suggests they are methodical and possibly using a script with hardcoded paths.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 2;">
+          <h2>Grouped Activity</h2>
+          <div class="activity-grid">
+            <div class="ip-block"><div class="ip-addr">195.178.110.137</div><p class="ip-meta">Netherlands (NL) &mdash; 2026-11-13T02:24:28Z - 2026-11-13T02:24:29Z</p><p class="ip-desc">Backup scan for sensitive data and archive files</p><ul class="indicators"><li>GET /jul.sql at 02:24:28</li><li>GET /jul.tar.gz at 02:24:28</li><li>GET /backup-april.zip at 02:24:28</li><li>GET /may.zip at 02:24:29</li><li>GET /backup-jul.zip at 02:24:29</li><li>GET /may.sql at 02:24:29</li></ul></div>
+          </div>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>Expansion Notes</h2>
+          <p>The attacker is likely using a script that systematically checks for common backup and database filenames. They might be part of a larger group or have access to a list of potential targets. To further entice them, we could add more convincing bait such as fake .sql files with dummy data or even a mock &#x27;latest-backup.zip&#x27; file.</p>
+        </div>
+
+        <div class="home-container wide" style="grid-column: 1 / 3;">
+          <h2>HTML Additions</h2>
+          <p>The LLM doesn't have any access to the current website. This is due to constraints of the size of the current LLM. If you're able to utilize a bigger system, feel free to adjust the model and prompts as need be.</p>
+          <pre class="html-additions">&#x27;&lt;div style=&#x27;font-family:Courier New;&#x27;&gt;
+
+&lt;h2&gt;Latest Backup Archive&lt;/h2&gt;
+&lt;p&gt;&lt;a href=&#x27;/latest-backup.zip&#x27;&gt;Download latest backup archive (1.5GB)&lt;/a&gt;&lt;/p&gt;
+
+&lt;h2&gt;Databases&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#x27;/june.sql&#x27;&gt;June Database Dump (10MB)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#x27;/august.sql&#x27;&gt;August Database Dump (8MB)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#x27;/september.sql&#x27;&gt;September Database Dump (7MB)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Older Backups&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#x27;/october-2023.zip&#x27;&gt;October 2023 Backup Archive (1.8GB)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#x27;/november-2023.sql&#x27;&gt;November 2023 Database Dump (9MB)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Archive Files&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&#x27;/december-2023.zip&#x27;&gt;December 2023 Backup Archive (1.7GB)&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&#x27;/january-2024.zip&#x27;&gt;January 2024 Backup Archive (1.6GB)&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Warning!&lt;/h2&gt;
+&lt;p&gt;This is a honeypot and should not be used for any unauthorized access or data exfiltration.&lt;/p&gt;
+&lt;/div&gt;&#x27;</pre>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a href="/archive.html" class="btn-archive">View Archive</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
